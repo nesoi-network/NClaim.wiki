@@ -8,3 +8,4 @@ Welcome! Here you will find detailed information about all features, installatio
 - [Commands](Commands)
 - [Permissions](Permissions)
 - [Placeholders](Placeholders)
+- [FAQ](Faq)
