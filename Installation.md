@@ -10,10 +10,13 @@ To install the NClaim plugin on your server, follow these steps:
 **Requirements:**
 - Minecraft 1.16.x - 1.21.x
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
-- [FancyHolograms](https://www.spigotmc.org/resources/fancyholograms.104080/) or [DecentHolograms](https://www.spigotmc.org/resources/decentholograms.96927/)
 
 **Optional:**
 - Farmer-v6
+- FancyHolograms
+- DecentHolograms
+- AxSellwands
+- Smart Spawner
 - SkinRestorer
 - WorldGuard
 - Vault
