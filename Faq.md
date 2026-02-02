@@ -3,6 +3,17 @@
 Find answers to the most common questions about NClaim below.
 
 ---
+# Turkish computer errors
+> If you get random errors like this:
+
+`contaıner` 
+
+you can fix it by adding this into your Java launch arguments: `-Duser.language=en`
+
+Example:
+`java -Xmx8G -Xms8G -Duser.language=en -jar server.jar --nogui`
+
+---
 
 > ### :speech_balloon: Does it support PlaceholderAPI?
 > Yes, the plugin offers many custom placeholders. You can review all available placeholders [here](https://github.com/aysihuniks/NClaim/wiki/Placeholders).
