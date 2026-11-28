@@ -1,72 +1,38 @@
-# Frequently Asked Questions ❔
+# Frequently Asked Questions
 
-Find answers to the most common questions about NClaim below.
+### Which Minecraft versions are supported?
+NClaim 4.x runs on Paper, Purpur and Folia **1.21.4 or newer**, including 26.x, with Java 21+. For Spigot or older Minecraft versions use NClaim 3.x.
 
----
-# Turkish computer errors
-> If you get random errors like this:
+### Do I need a hologram plugin?
+No. Since 4.0 holograms are built in (vanilla text displays). DecentHolograms / FancyHolograms can be removed if you only had them for NClaim. See `hologram_settings` on [Configuration](Configuration).
 
-`contaıner` 
+### Do I need PlaceholderAPI?
+No, it is optional. With it installed you get the [Placeholders](Placeholders) and can use placeholders in hologram lines.
 
-you can fix it by adding this into your Java launch arguments: `-Duser.language=en`
+### I get errors with odd letters like `contaıner` (Turkish system language)
+Add `-Duser.language=en` to your Java start arguments:
 
-Example:
-`java -Xmx8G -Xms8G -Duser.language=en -jar server.jar --nogui`
+```
+java -Xmx8G -Xms8G -Duser.language=en -jar server.jar --nogui
+```
 
----
+### Will I lose data when switching from YAML to MySQL or SQLite?
+No. If the database is empty, NClaim copies your YAML data into it when you set `database.enable: true`. Back up `plugins/NClaim` first anyway.
 
-> ### :speech_balloon: Does it support PlaceholderAPI?
-> Yes, the plugin offers many custom placeholders. You can review all available placeholders [here](https://github.com/aysihuniks/NClaim/wiki/Placeholders).
+### How many claims can a player have?
+`claim_settings.max_count` in `config.yml` (default 3). Give more with a permission such as `nclaim.maxclaim.5`.
 
----
+### Can I transfer a claim to another player?
+Yes. Add the player as a co-op member, open their permissions menu and click **Transfer Claim** (golden helmet), then confirm.
 
-> ### :eyeglasses: Which hologram plugin do you recommend?
-> If I have to choose between FancyHolograms and DecentHolograms; FancyHolograms has more features, but you may encounter a bug where holograms duplicate after a reload. I haven't seen this issue in DecentHolograms, though it lacks some features compared to FancyHolograms.
+### Can players claim right next to each other?
+`claim_distance.chunks` sets the minimum gap between claims of different players. Co-op members can be allowed to claim next to each other with `bypass_coop_players`.
 
----
+### Does it lag with many claims?
+World access runs on the owning region thread (Folia) and disk / database work runs off the main thread. Very large servers with thousands of claims should prefer MySQL or SQLite.
 
-> ### :globe_with_meridians: Do claim holograms update when I change the language?
-> No, holograms stay in the language that was active when the claim was created. For example, if a claim is created with `en-US` active, changing the language later will not affect existing holograms. Dynamic language switching is currently not supported.
+### Where can I get support or report a bug?
+[Discord](https://discord.gg/qcW6YrxwqJ) or [GitHub Issues](https://github.com/nesoi-network/NClaim/issues). For bugs, include the console output and the steps to reproduce.
 
----
-
-> ### :floppy_disk: Will I lose data when switching from YML to MySQL storage?
-> No, you won't lose data. The plugin automatically migrates your data when you switch the database type. However, we strongly recommend backing up your data before making the switch.
-
----
-
-> ### :straight_ruler: How many claims can I create?
-> The server owner can set this value in the config; the default is 3. If you want to allow a player to buy more claims, you can set permissions like `nclaim.maxclaim.5` for 5 claims.
-
----
-
-> ### :arrows_counterclockwise: Can I transfer my claim to another player?
-> Yes, you can transfer your claim to another player. Add the player to your coop list, then use the permissions menu and click the `Golden Helmet` slot to transfer. (A confirmation menu will appear.)
-
----
-
-> ### :video_game: Which Minecraft versions are supported?
-> Works smoothly on Paper/Spigot servers 1.16 and above.
-
----
-
-> ### :rocket: Will performance drop if there are too many claims?
-> The plugin is optimized. You may notice minor performance differences with thousands of claims, depending on your hardware.
-
----
-
-> ### :speech_balloon: Where can I get support?
-> For any questions or issues, you can reach us through our [Discord server](https://discord.gg/qcW6YrxwqJ) or the [GitHub issues section](https://github.com/aysihuniks/NClaim/issues).
-
----
-
-> ### :lady_beetle: What should I do if I encounter an error?
-> Please report it on [GitHub Issues](https://github.com/aysihuniks/NClaim/issues), including console output and, if possible, the steps to reproduce the error.
-
----
-
-> ### :handshake: How can I contribute to the project?
-> You can make a pull request, help with translations, or share your suggestions. Check our [GitHub page](https://github.com/aysihuniks/NClaim) for contribution guidelines and details.
-
----
-*This document is regularly updated. If you can't find an answer here, feel free to ask on our [Discord](https://discord.gg/qcW6YrxwqJ)!*
+### How can I contribute?
+Pull requests and translations are welcome on [GitHub](https://github.com/nesoi-network/NClaim).

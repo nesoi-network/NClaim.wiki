@@ -1,43 +1,49 @@
 # Permissions
 
-Here you can find all required permissions, their descriptions, and default values.
+## Groups
 
-| Permission                        | Description                                                        | Default   |
-|------------------------------------|--------------------------------------------------------------------|-----------|
-| `nclaim.use`                      | Allows use of basic plugin commands                                | true      |
-| `nclaim.help`                     | Allows usage of `/nclaim help`                                     | false     |
-| `nclaim.balance`                  | Allows usage of `/nclaim balance`                                  | false     |
-| `nclaim.buy`                      | Allows buying claims                                               | false     |
-| `nclaim.level`                    | Allows usage of `/nclaim level`                                    | false     |
-| `nclaim.admin`                    | Allows access to all admin commands                                | op        |
-| `nclaim.adminmenu`                | Allows access to the admin menu                                    | false     |
-| `nclaim.reload`                   | Allows reloading the plugin                                        | false     |
-| `nclaim.add`                      | Allows adding resources via admin commands                         | false     |
-| `nclaim.remove`                   | Allows removing resources via admin commands                       | false     |
-| `nclaim.set`                      | Allows setting values via admin commands                           | false     |
-| `nclaim.change`                   | Allows changing values via admin commands                          | false     |
-| `nclaim.*`                        | Grants all plugin permissions                                      | false     |
-| `nclaim.bypass.*`                 | Grants all bypass permissions                                      | false     |
-| `nclaim.bypass.blacklisted_worlds`| Bypass blacklisted world restrictions                              | false     |
-| `nclaim.bypass.blacklisted_regions`| Bypass blacklisted region restrictions                            | false     |
-| `nclaim.bypass.max_claim_count`   | Bypass maximum claim count restriction                             | false     |
-| `nclaim.bypass.claim_buy_price`   | Bypass claim buying price                                          | false     |
-| `nclaim.bypass.land_buy_price`    | Bypass land buying price                                           | false     |
-| `nclaim.bypass.pvp`               | Bypass PvP restrictions                                           | false     |
-| `nclaim.bypass.interact`          | Bypass interact restrictions on claims                             | false     |
-| `nclaim.bypass.break`             | Bypass block breaking restrictions on claims                       | false     |
-| `nclaim.bypass.place`             | Bypass block placing restrictions on claims                        | false     |
-| `nclaim.maxclaim`                 | Allows bypassing maximum claim limit                               | false     |
+| Permission | Gives | Default |
+|---|---|---|
+| `nclaim.*` | `nclaim.admin` + `nclaim.bypass.*` | op |
+| `nclaim.use` | Buy and manage claims, plus `help`, `balance`, `buy`, `level`, `maxcoop.default` | true |
+| `nclaim.admin` | `adminmenu`, `reload`, `add`, `remove`, `change`, `set` | false |
+| `nclaim.bypass.*` | Every bypass below | false |
 
-**Notes:**
-- `nclaim.use` is the parent permission for general usage and includes: `nclaim.help`, `nclaim.balance`, `nclaim.buy`, `nclaim.level`.
-- `nclaim.admin` is the parent permission for all admin actions (grants all `nclaim.admin*` permissions).
-- `nclaim.*` grants all plugin permissions, including admin and bypass.
-- `nclaim.bypass.*` grants all bypass permissions.
+## Limits
 
-_Default values:_
-- `true` = Granted to all players by default.
-- `false` = Not granted by default (must be given explicitly).
-- `op` = Granted only to server operators by default.
+| Permission | Description |
+|---|---|
+| `nclaim.maxclaim.<amount>` | Maximum number of claims for a player (default from `claim_settings.max_count`) |
+| `nclaim.maxcoop.<group>` | Maximum co-op members per claim, `<group>` is a key under `claim_settings.max_coop_count` (e.g. `nclaim.maxcoop.vip`) |
 
----
+## Single permissions
+
+| Permission | Description | Since |
+|---|---|---|
+| `nclaim.help` | Help command | 1.0 |
+| `nclaim.balance` | View balance | 1.0 |
+| `nclaim.buy` | Buy new claims | 1.0 |
+| `nclaim.level` | View claim value | 2.0 |
+| `nclaim.name` | Rename claims with `/nclaim name` (`nclaim.use` also allows it) | 3.3.4 |
+| `nclaim.manage_claim_block` | Open the claim block manager menu | 2.1 |
+| `nclaim.adminmenu` | Admin menu | 1.3.1 |
+| `nclaim.reload` | Reload configuration | 1.0 |
+| `nclaim.add` / `remove` / `set` / `change` | Admin sub-commands | 1.0 |
+
+## Bypass permissions
+
+| Permission | Bypasses | Since |
+|---|---|---|
+| `nclaim.bypass.claim_buy_price` | Claim purchase price | 1.0 |
+| `nclaim.bypass.land_buy_price` | Chunk expansion price | 1.0 |
+| `nclaim.bypass.max_claim_count` | Maximum claim count | 1.3 |
+| `nclaim.bypass.max_coop_count` | Maximum co-op count | 2.1 |
+| `nclaim.bypass.blacklisted_worlds` | World blacklist | 2.0 |
+| `nclaim.bypass.blacklisted_regions` | WorldGuard region blacklist | 2.0 |
+| `nclaim.bypass.pvp` | PvP restrictions in claims | 2.0 |
+| `nclaim.bypass.interact` | Interaction restrictions in claims | 2.0 |
+| `nclaim.bypass.break` | Block break restrictions in claims | 2.0 |
+| `nclaim.bypass.place` | Block place restrictions in claims | 2.0 |
+| `nclaim.bypass.axsellwand` | AxSellwands restrictions in claims | 2.1.4 |
+| `nclaim.bypass.buy_cooldown` | Cooldown between claim purchases | 3.3.4 |
+| `nclaim.bypass.claim_nearby_others` | Minimum distance to other players' claims (`claim_distance`) | 4.0 |
